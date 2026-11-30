@@ -220,6 +220,12 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
         "has_match_media_listener": "matchMedia" in inline_js,
     }
 
+    optical_acrylic_checks = {
+        "has_backdrop_filter": "backdrop-filter" in html,
+        "has_recessed_depth": "--recess-inner-shadow" in html,
+        "has_reduced_motion": "prefers-reduced-motion" in html,
+    }
+
     quality_checks = {
         "no_tailwind_cdn": "cdn.tailwindcss.com" not in html,
         "has_tabular_nums": "tabular-nums" in html,
@@ -234,6 +240,7 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
         and len(missing_ids) == 0
         and len(missing_handlers) == 0
         and all(theme_checks.values())
+        and all(optical_acrylic_checks.values())
         and all(quality_checks.values())
     )
     report = {
@@ -243,6 +250,7 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
         "missing_ids": missing_ids,
         "missing_handlers": missing_handlers,
         "theme_checks": theme_checks,
+        "optical_acrylic_checks": optical_acrylic_checks,
         "quality_checks": quality_checks,
         "passed": passed,
     }
