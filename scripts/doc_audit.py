@@ -220,11 +220,21 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
         "has_match_media_listener": "matchMedia" in inline_js,
     }
 
+    quality_checks = {
+        "no_tailwind_cdn": "cdn.tailwindcss.com" not in html,
+        "has_tabular_nums": "tabular-nums" in html,
+        "svg_has_viewbox": ("<svg" not in html) or ("viewBox=" in html),
+        "no_hardcoded_dark_hex_in_js": not bool(
+            re.search(r"#(?:0b1120|131c31|1e293b|e2e8f0|94a3b8)\b", inline_js, re.I)
+        ),
+    }
+
     passed = (
         node_status != "failed"
         and len(missing_ids) == 0
         and len(missing_handlers) == 0
         and all(theme_checks.values())
+        and all(quality_checks.values())
     )
     report = {
         "file": str(html_path),
@@ -233,6 +243,7 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
         "missing_ids": missing_ids,
         "missing_handlers": missing_handlers,
         "theme_checks": theme_checks,
+        "quality_checks": quality_checks,
         "passed": passed,
     }
     return report, (0 if passed else 1)
