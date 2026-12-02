@@ -74,12 +74,15 @@ def extract_glossary_terms(lines: list[str]) -> list[str]:
     return sorted(set(terms), key=len, reverse=True)
 
 
-def audit_markdown(md_path: Path, extra_terms: list[str], strict_jargon: bool) -> tuple[dict, int]:
-    """Audit a Markdown file for inline abbreviation expansion and unexplained jargon."""
+def audit_markdown(
+    md_path: Path, extra_terms: list[str], strict_jargon: bool, check_depth: bool = False
+) -> tuple[dict, int]:
+    """Audit a Markdown file for inline abbreviation expansion, unexplained jargon, and explanation depth."""
     if not md_path.exists():
         raise FileNotFoundError(f"Markdown file not found: {md_path}")
 
-    lines = md_path.read_text(encoding="utf-8").splitlines()
+    raw_text = md_path.read_text(encoding="utf-8")
+    lines = raw_text.splitlines()
     terms = sorted(set(extract_glossary_terms(lines) + extra_terms), key=len, reverse=True)
 
     in_code = False
@@ -165,7 +168,26 @@ def audit_markdown(md_path: Path, extra_terms: list[str], strict_jargon: bool) -
                     }
                 )
 
-    passed = len(abbr_issues) == 0 and (not strict_jargon or len(jargon_warnings) == 0)
+    depth_checks = {
+        "has_principle_or_formula_breakdown": bool(
+            re.search(r"零基础拆解|科学原理|方法全景定位|物理含义|公式分层拆解", raw_text)
+        ),
+        "has_program_execution_flow": bool(
+            re.search(r"程序执行|调用链|主循环|执行流|端到端.*流|函数契约|单步.*走查", raw_text)
+        ),
+        "has_data_contract_or_trace": bool(
+            re.search(r"数据结构|张量维度|输入参数|单步.*走查|运行走查|状态变量", raw_text)
+        ),
+        "has_boundary_and_attribution": bool(
+            re.search(r"反推机理|因果解释|适用边界|代价|负结果|诚实边界|证据边界", raw_text)
+        ),
+    }
+
+    passed = (
+        len(abbr_issues) == 0
+        and (not strict_jargon or len(jargon_warnings) == 0)
+        and (not check_depth or all(depth_checks.values()))
+    )
     report = {
         "file": str(md_path),
         "terms_checked": terms,
@@ -173,6 +195,8 @@ def audit_markdown(md_path: Path, extra_terms: list[str], strict_jargon: bool) -
         "abbreviation_issues": abbr_issues,
         "jargon_warnings_count": len(jargon_warnings),
         "jargon_warnings": jargon_warnings,
+        "depth_check_enabled": check_depth,
+        "depth_checks": depth_checks,
         "passed": passed,
     }
     return report, (0 if passed else 1)
@@ -267,6 +291,11 @@ def main() -> int:
     p_md.add_argument("file", help="Path to Markdown file")
     p_md.add_argument("--terms", help="Optional JSON file with extra abbreviation list")
     p_md.add_argument("--strict-jargon", action="store_true", help="Fail if jargon warnings exist")
+    p_md.add_argument(
+        "--check-depth",
+        action="store_true",
+        help="Verify scientific principle closed-loop, program execution flow, data contract/trace, and boundary attribution",
+    )
     p_md.add_argument("--output", required=True, help="Output JSON report path")
 
     p_html = sub.add_parser("audit-html", help="Audit an interactive HTML demo")
@@ -282,7 +311,9 @@ def main() -> int:
                 if not isinstance(data, list):
                     raise ValueError("--terms JSON must be a list of strings")
                 extra = [str(x) for x in data]
-            report, code = audit_markdown(Path(args.file), extra, args.strict_jargon)
+            report, code = audit_markdown(
+                Path(args.file), extra, args.strict_jargon, check_depth=args.check_depth
+            )
         else:
             report, code = audit_html(Path(args.file))
 
