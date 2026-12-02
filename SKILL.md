@@ -2,11 +2,12 @@
 name: beginner-friendly-tech-doc
 description: >-
   Write and audit beginner-friendly technical documentation, research tutorials,
-  experiment stage reports, project plans, and companion interactive HTML demos
-  with zero-assumption terminology expansion, scientific principle closed-loops,
-  end-to-end program execution walkthroughs, onion-peeling formula breakdowns,
-  explicit boundary disambiguation, Optical Acrylic studio-grade adaptive
-  light/dark UI, and automated pre-delivery verification.
+  experiment stage reports, project plans, mechanism-first technical PPT decks,
+  and companion interactive HTML demos with zero-assumption terminology
+  expansion, scientific principle closed-loops, end-to-end program execution
+  walkthroughs, onion-peeling formula breakdowns, explicit boundary
+  disambiguation, Optical Acrylic studio-grade adaptive light/dark UI, and
+  automated pre-delivery verification.
 ---
 
 # Beginner-Friendly Tech Doc
@@ -25,6 +26,7 @@ Core philosophy:
 4. **Onion-Peeling Formula Breakdown + Explicit Boundary Disambiguation（公式剥洋葱 + 易混边界显式纠偏）**: Break every non-trivial formula into physical meaning → inner-to-outer layer dissection → concrete numerical table → everyday analogy → proactive FAQ; add containment inequalities and comparison tables wherever quantities share units, symbols, or conceptual overlap.
 5. **Optical Acrylic & Studio Lighting Interactive Demos（光学厚磨砂亚克力交互演示）**: Build standalone HTML demos using the **Optical Acrylic & Studio Lighting（光学厚磨砂亚克力与定向摄影棚光影）** system in [references/adaptive_html_pattern.md](references/adaptive_html_pattern.md)—featuring a layered Depth Plane (grid + watermark + backlight silhouettes + frosted grain), 135° directional rim lighting, positive/negative depth differentiation (floating quartz sidebar + milled recessed tracks + spring tactile switches), full light/dark dual themes, and zero-bug state-machine engineering.
 6. **Automated & Runtime Pre-Delivery Gate（自动化与真机运行时质检门禁）**: Run `scripts/doc_audit.py` on Markdown (including `--strict-jargon` and `--check-depth` for engineering/experiment reports) and HTML files, AND verify live rendered interactions in a real browser (`chrome-devtools` MCP when available) before delivery.
+7. **Mechanism-First PPT Philosophy（算法机制导向 PPT 编写哲学）**: When building technical or research PPT decks, follow [references/mechanism_first_ppt_philosophy.md](references/mechanism_first_ppt_philosophy.md)—showcase **only the core problem and core method**, making the **mechanism and algorithm** crystal clear, and **never write bloated system/architecture/engineering walkthroughs**.
 
 ## Dependencies
 

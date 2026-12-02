@@ -16,19 +16,21 @@
    - **135° 左上定向光源与正负深度分化**：悬浮石英侧边栏 + 铣削内凹槽（分段控制器/导轨/输入框）+ 实体亚克力面板 + 弹簧微动按键手感。
    - **双主题物理色盘与防 Bug 工程**：浅色光学磨砂 ↔ 深色烟熏黑曜石（自动跟随系统 + 手动切换）、`tabular-nums` 等宽数字、单状态源边界钳位、无碰撞 SVG 布局、零外链 CDN 依赖。
 6. **自动化 + 真机运行时质检门禁**：内置零外部依赖 Python 质检脚本 `scripts/doc_audit.py`（支持 `--strict-jargon` 与 `--check-depth` 原理/程序深度检查），并支持联动 `chrome-devtools` MCP 在真实浏览器中完成交互与控制台零报错验收。
+7. **算法机制导向 PPT 编写哲学**：制作技术或科研汇报 PPT 时遵循 `references/mechanism_first_ppt_philosophy.md`——**只展示核心问题与核心方法，讲明白机制与算法，严禁长篇大论讲系统架构与工程细枝末节**。
 
 ## 目录结构
 
 ```text
 beginner-friendly-tech-doc/
-├── SKILL.md                          # Agent Skill 主指令文件
-├── README.md                         # 仓库说明
+├── SKILL.md                                    # Agent Skill 主指令文件
+├── README.md                                   # 仓库说明
 ├── .gitignore
 ├── scripts/
-│   └── doc_audit.py                  # 零依赖 Python 质检 CLI 工具（含深度结构检查）
+│   └── doc_audit.py                            # 零依赖 Python 质检 CLI 工具（含深度结构检查）
 └── references/
-    ├── writing_templates.md          # 六大标准模板（公式/辨析/决策/方法定位/程序走查/因果归因）
-    └── adaptive_html_pattern.md      # 光学厚磨砂亚克力双主题 HTML 交互演示规范
+    ├── writing_templates.md                    # 六大标准模板（公式/辨析/决策/方法定位/程序走查/因果归因）
+    ├── adaptive_html_pattern.md                # 光学厚磨砂亚克力双主题 HTML 交互演示规范
+    └── mechanism_first_ppt_philosophy.md       # 算法机制导向科研/技术 PPT 编写哲学
 ```
 
 ## 快速安装与使用
