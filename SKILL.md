@@ -1,5 +1,5 @@
 ---
-name: beginner-friendly-tech-doc
+name: tech-orator
 description: >-
   Comprehensive engineering and documentation skill: write and audit
   beginner-friendly technical documentation, research tutorials, experiment
@@ -11,11 +11,11 @@ description: >-
   (pre-commit -> PR Squash & Merge), and China mirror-first downloading.
 ---
 
-# Beginner-Friendly Tech Doc
+# Tech Orator
 
 ## Overview
 
-`beginner-friendly-tech-doc` enforces a **Theme-First, Mechanism-Driven, Code-In-Source** technical writing and engineering workflow. It prevents four common failures:
+`tech-orator` enforces a **Theme-First, Mechanism-Driven, Code-In-Source** technical writing and engineering workflow. It prevents four common failures:
 1. **Prose failure（术语与表达失效）**: dropping unexplained abbreviations, mode names, or math operators that force readers to guess or flip back and forth.
 2. **Aimless structure & missing narrative thread（主线缺失与突兀切入失效）**: jumping straight into a random detail or module without first anchoring the reader in **"what overarching problem are we solving, where does this stage sit, and what abstract method solves it?"**
 3. **Code-dumping in docs instead of annotating code（文档与代码职责倒置失效）**: stuffing dense function signatures, line-number tables, and raw code walks into Markdown prose—making the report dry and unreadable—while leaving the actual source files sparsely commented.

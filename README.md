@@ -1,4 +1,4 @@
-# beginner-friendly-tech-doc
+# tech-orator
 
 一个面向科研教程、实验阶段报告、演说型技术文档、机理优先 PPT、精注源码工程与交互式原理演示的 **Agent Skill**，彻底解决四类高频痛点：
 1. **术语难懂**：只甩专业名词或英文缩写不解释、公式直接跳步、易混尺度未澄清。
@@ -22,8 +22,8 @@
 ## 目录结构
 
 ```text
-beginner-friendly-tech-doc/
-├── SKILL.md                                    # Agent Skill 主指令文件（v3 全面规范）
+tech-orator/
+├── SKILL.md                                    # Agent Skill 主指令文件（v4 全面规范）
 ├── README.md                                   # 仓库说明
 ├── .gitignore
 ├── scripts/
@@ -41,10 +41,10 @@ beginner-friendly-tech-doc/
 
 ```bash
 # 全局安装
-git clone https://github.com/fakerUNcode/beginner-friendly-tech-doc.git ~/.gemini/config/skills/beginner-friendly-tech-doc
+git clone https://github.com/fakerUNcode/tech-orator.git ~/.gemini/config/skills/tech-orator
 
 # 同步更新
-git -C ~/.gemini/config/skills/beginner-friendly-tech-doc pull
+git -C ~/.gemini/config/skills/tech-orator pull
 
 # 1. 审计演说型 Markdown 文档（术语展开 + 高危词 + v3 主线与深度检查）
 python scripts/doc_audit.py audit-md path/to/doc.md --strict-jargon --check-depth --output audit_md.json
