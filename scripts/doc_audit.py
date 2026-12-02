@@ -79,9 +79,13 @@ def extract_glossary_terms(lines: list[str]) -> list[str]:
 
 
 def audit_markdown(
-    md_path: Path, extra_terms: list[str], strict_jargon: bool, check_depth: bool = False
+    md_path: Path,
+    extra_terms: list[str],
+    strict_jargon: bool,
+    check_depth: bool = False,
+    strict_portability: bool = False,
 ) -> tuple[dict, int]:
-    """Audit a Markdown file for inline abbreviation expansion, unexplained jargon, and v3 theme-first depth."""
+    """Audit a Markdown file for inline abbreviation expansion, unexplained jargon, portability, and v3 theme-first depth."""
     if not md_path.exists():
         raise FileNotFoundError(f"Markdown file not found: {md_path}")
 
@@ -94,6 +98,7 @@ def audit_markdown(
     in_glossary = False
     abbr_issues: list[dict] = []
     jargon_warnings: list[dict] = []
+    portability_warnings: list[dict] = []
 
     for idx, line in enumerate(lines, 1):
         s = line.strip()
@@ -105,6 +110,63 @@ def audit_markdown(
             continue
         if in_code or in_math:
             continue
+
+        # Portability checks: discourage fragile container nesting and editor-proprietary Markdown extensions.
+        if re.match(r"^(?:[ \t]*>[ \t]*)+[ \t]*\|?[\s:-]+\|[\s|:-]*$", line):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "blockquote_nested_table",
+                    "message": "Avoid nesting GFM tables inside blockquotes; close the blockquote and place the table at top level.",
+                    "snippet": s[:140],
+                }
+            )
+        if re.match(r"^(?:[ \t]*>[ \t]*)+\$\$", line):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "blockquote_nested_display_math",
+                    "message": "Avoid nesting display math $$ inside blockquotes; place $$ blocks at top level for cross-editor compatibility.",
+                    "snippet": s[:140],
+                }
+            )
+        if re.match(r"^\[TOC\]$", s, re.IGNORECASE):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "typora_proprietary_toc",
+                    "message": "Avoid Typora-specific [TOC] directive; use standard Markdown headings/links.",
+                    "snippet": s[:140],
+                }
+            )
+        stripped_code_math = re.sub(r"\$\$[^$]+\$\$|\$[^$]+\$|`[^`]+`", "", line)
+        if re.search(r"(?<![=])==(?!=)[^=\n]+==(?!=)", stripped_code_math):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "non_portable_highlight",
+                    "message": "Avoid non-standard ==highlight== syntax; prefer standard **bold** or prose emphasis.",
+                    "snippet": s[:140],
+                }
+            )
+        if re.search(r"\\\(|\\\[", stripped_code_math):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "non_portable_math_delimiter",
+                    "message": "Prefer standard $...$ and standalone $$...$$ math delimiters over \\(...\\) or \\[...\\] for widest compatibility.",
+                    "snippet": s[:140],
+                }
+            )
+        if re.search(r"(?<![\^])\^[A-Za-z0-9+-]{1,10}\^(?![\^])|(?<![~])~[A-Za-z0-9+-]{1,10}~(?![~])", stripped_code_math):
+            portability_warnings.append(
+                {
+                    "line": idx,
+                    "rule": "typora_proprietary_script",
+                    "message": "Avoid Typora-specific ^sup^ or ~sub~ syntax; use LaTeX $...$ math or standard HTML <sup>/<sub>.",
+                    "snippet": s[:140],
+                }
+            )
         if re.match(r"^##\s+.*术语", s):
             in_glossary = True
             continue
@@ -188,6 +250,7 @@ def audit_markdown(
     passed = (
         len(abbr_issues) == 0
         and (not strict_jargon or len(jargon_warnings) == 0)
+        and (not strict_portability or len(portability_warnings) == 0)
         and (not check_depth or all(depth_checks.values()))
     )
     report = {
@@ -197,6 +260,8 @@ def audit_markdown(
         "abbreviation_issues": abbr_issues,
         "jargon_warnings_count": len(jargon_warnings),
         "jargon_warnings": jargon_warnings,
+        "portability_warnings_count": len(portability_warnings),
+        "portability_warnings": portability_warnings,
         "depth_check_enabled": check_depth,
         "depth_checks": depth_checks,
         "passed": passed,
@@ -340,6 +405,11 @@ def main() -> int:
     p_md.add_argument("--terms", help="Optional JSON file with extra abbreviation list")
     p_md.add_argument("--strict-jargon", action="store_true", help="Fail if jargon warnings exist")
     p_md.add_argument(
+        "--strict-portability",
+        action="store_true",
+        help="Fail if blockquote-nested tables/display-math or editor-proprietary Markdown syntax exists",
+    )
+    p_md.add_argument(
         "--check-depth",
         action="store_true",
         help="Verify v3 theme-first spine, principle/formula breakdown, causal attribution/boundaries, and concise code index",
@@ -365,7 +435,11 @@ def main() -> int:
                     raise ValueError("--terms JSON must be a list of strings")
                 extra = [str(x) for x in data]
             report, code = audit_markdown(
-                Path(args.file), extra, args.strict_jargon, check_depth=args.check_depth
+                Path(args.file),
+                extra,
+                args.strict_jargon,
+                check_depth=args.check_depth,
+                strict_portability=args.strict_portability,
             )
         elif args.command == "audit-code":
             report, code = audit_code(Path(args.file), min_comment_ratio=args.min_comment_ratio)

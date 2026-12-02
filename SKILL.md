@@ -6,7 +6,8 @@ description: >-
   stage reports, mechanism-first PPT decks, modular+line-by-line annotated code,
   and Optical Acrylic interactive HTML demos; enforce theme-first exposition
   (what problem we solve & how), separation of abstract algorithm docs from
-  in-source code explanations, zero-regression coding, global Git governance
+  in-source code explanations, universally portable Markdown (no blockquote-nested
+  tables or Typora-specific syntax), zero-regression coding, global Git governance
   (pre-commit -> PR Squash & Merge), and China mirror-first downloading.
 ---
 
@@ -30,6 +31,9 @@ Core philosophy (v3):
 7. **Automated & Runtime Pre-Delivery Gate（自动化与真机运行时质检门禁）**: Run `scripts/doc_audit.py` on Markdown (`--strict-jargon --check-depth`), HTML demos (`audit-html`), and annotated source code (`audit-code`), AND verify live interactive HTML in `chrome-devtools` MCP when available.
 8. **Mechanism-First PPT Philosophy（算法机制导向 PPT 编写哲学）**: Follow [references/mechanism_first_ppt_philosophy.md](references/mechanism_first_ppt_philosophy.md)—showcase only core problem, core mechanism, and primary evidence with zero system bloat.
 9. **Zero-Regression Coding, Git Governance & China Mirror-First Rule（零回归编程、Git 治理与境内镜像优先）**: Follow [references/engineering_and_git_guardrails.md](references/engineering_and_git_guardrails.md)—regression-first verification, anonymous `*@users.noreply.github.com` commits, secret blocking, protected `main` via `pre-commit -> GitHub PR (Squash & Merge)`, and China mainland mirror-first package downloads (ask before non-mirror fallback).
+10. **Universal Portable Markdown & Anti-Fragile-Nesting Rule（通用兼容 Markdown 与禁止非常规嵌套准则）**: Every generated Markdown document MUST use **maximally portable CommonMark + GFM + standard KaTeX/LaTeX syntax** so it renders cleanly across GitHub, VS Code, Obsidian, Typora, ColaMD, Pandoc, and other mainstream editors:
+    - **Avoid blockquote-nested tables & fragile block nesting（禁止引用嵌套表格等非常规表达）**: Do **NOT** put GFM tables (`> | ... |`), display math blocks (`> $$...$$`), or complex multi-block structures inside blockquotes (`>`). Close the blockquote first, add a blank line, and place standard top-level GFM tables and standalone `$$...$$` display math blocks directly below it.
+    - **Portable math & inline syntax only（仅用普适公式与标准格式，拒绝软件私有写法）**: Use standard inline math `$...$` (no space immediately inside `$`, no `\(...\)` or `\[...\]` unless required by a target platform) and standalone-line `$$` fenced display blocks (never `> $$` or bare `\begin{equation}` without `$$`). Do **NOT** use Typora-proprietary or editor-specific extensions such as `[TOC]`, `==highlight==`, `^sup^`, `~sub~`, or custom callout directives; use standard `**bold**`, `*italic*`, `` `code` ``, fenced ` ```lang `, standard GFM tables, and standard HTML `<sup>`/`<sub>` when superscript/subscript is needed outside LaTeX math.
 
 ## Dependencies
 
@@ -67,6 +71,7 @@ Core philosophy (v3):
 ### 3. Deliver Lecture-Style Exposition of Principles & Abstract Algorithms
 - Use **Template 4** whenever introducing a proposed scheme (e.g., `Proposed`) or baseline family so its identity, motivation, delta, and boundary are unmistakable.
 - Apply **Template 1 (Onion-Peeling Formula Breakdown)**, **Template 2 (Confusion-Prevention Boundary Table)**, and **Template 3 (Decision / Mechanism Table)** to illuminate mathematical and algorithmic ideas intuitively.
+- Keep Markdown syntax **100% universally portable**: never nest tables (`> | ... |`) or display math (`> $$...$$`) inside blockquotes, and never rely on Typora-proprietary syntax (`[TOC]`, `==highlight==`, `^sup^`, `~sub~`). Place tables and `$$...$$` display equations as standalone top-level blocks with blank lines around them.
 - Keep prose focused on **knowledge and abstract algorithms**—do NOT dump function-by-function code specs or raw variable traces into Markdown.
 
 ### 4. Attribute Experimental Evidence to Abstract Mechanisms & Honest Boundaries
@@ -86,6 +91,7 @@ Audits a Markdown document for inline abbreviation expansion, unexplained jargon
 - `--output <path>` (**required**): Output JSON report path.
 - `--terms <path>` (optional): JSON list of extra abbreviations to enforce.
 - `--strict-jargon` (optional): Fail if unexplained high-risk Chinese jargon warnings exist.
+- `--strict-portability` (optional): Fail if non-portable Markdown patterns exist (blockquote-nested tables `> | ... |`, blockquote-nested `$$`, Typora-proprietary `[TOC]` / `==...==` / `^sup^` / `~sub~`, or non-standard `\(...\)` / `\[...\]`).
 - `--check-depth` (optional): Verify (1) overarching problem & method theme spine, (2) scientific principle / abstract algorithm / formula dissection, (3) causal attribution & trade-off/failure boundaries, and (4) concise module-level source navigation index.
 
 ### `audit-code`
