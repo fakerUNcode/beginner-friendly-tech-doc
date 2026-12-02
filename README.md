@@ -17,20 +17,24 @@
    - **双主题物理色盘与防 Bug 工程**：浅色光学磨砂 ↔ 深色烟熏黑曜石（自动跟随系统 + 手动切换）、`tabular-nums` 等宽数字、单状态源边界钳位、无碰撞 SVG 布局、零外链 CDN 依赖。
 6. **自动化 + 真机运行时质检门禁**：内置零外部依赖 Python 质检脚本 `scripts/doc_audit.py`（支持 `--strict-jargon` 与 `--check-depth` 原理/程序深度检查），并支持联动 `chrome-devtools` MCP 在真实浏览器中完成交互与控制台零报错验收。
 7. **算法机制导向 PPT 编写哲学**：制作技术或科研汇报 PPT 时遵循 `references/mechanism_first_ppt_philosophy.md`——**只展示核心问题与核心方法，讲明白机制与算法，严禁长篇大论讲系统架构与工程细枝末节**。
+8. **全局零回归代码编程与 Git 仓库治理准则**：遵循 `references/engineering_and_git_guardrails.md`——任何 bug 修复和功能改动必须保证所有基础功能正常且已修 bug 绝不复发；所有仓库统一启用匿名 `*@users.noreply.github.com` 邮箱、敏感文件提交拦截（`pre-commit` 钩子）及 `main` 分支保护（`pre-push` 钩子强制 `pre-commit -> GitHub PR Squash & Merge`），可通过 `scripts/install_git_guardrails.py` 一键安装。
+9. **中国境内镜像优先下载准则**：下载各类软件包、工具与模型权重时优先使用中国境内高速镜像（清华 TUNA / 阿里云 / 中科大 / `npmmirror` / `hf-mirror.com` / ModelScope 等）；当必须使用非镜像海外源时，**务必先向用户提问确认**，保障下载速度红利。
 
 ## 目录结构
 
 ```text
 beginner-friendly-tech-doc/
-├── SKILL.md                                    # Agent Skill 主指令文件
+├── SKILL.md                                    # Agent Skill 主指令文件（文档 + PPT + 工程/Git/镜像全面规范）
 ├── README.md                                   # 仓库说明
 ├── .gitignore
 ├── scripts/
-│   └── doc_audit.py                            # 零依赖 Python 质检 CLI 工具（含深度结构检查）
+│   ├── doc_audit.py                            # 零依赖 Python 质检 CLI 工具（含深度结构检查）
+│   └── install_git_guardrails.py               # 一键安装匿名邮箱、敏感文件拦截与 main 保护钩子脚本
 └── references/
     ├── writing_templates.md                    # 六大标准模板（公式/辨析/决策/方法定位/程序走查/因果归因）
     ├── adaptive_html_pattern.md                # 光学厚磨砂亚克力双主题 HTML 交互演示规范
-    └── mechanism_first_ppt_philosophy.md       # 算法机制导向科研/技术 PPT 编写哲学
+    ├── mechanism_first_ppt_philosophy.md       # 算法机制导向科研/技术 PPT 编写哲学
+    └── engineering_and_git_guardrails.md       # 零回归编程 + 全局 Git 治理 + 中国境内镜像优先下载准则
 ```
 
 ## 快速安装与使用
