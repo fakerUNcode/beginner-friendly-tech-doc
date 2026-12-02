@@ -187,7 +187,9 @@ def audit_markdown(
         ):
             continue
 
-        cleaned = re.sub(r"\$[^$]+\$", "", line)
+        cleaned = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", line)
+        cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
+        cleaned = re.sub(r"\$[^$]+\$", "", cleaned)
         cleaned = re.sub(r"`[^`]+`", "", cleaned)
 
         matched_spans: list[tuple[int, int]] = []
@@ -232,12 +234,19 @@ def audit_markdown(
                     }
                 )
 
+    has_display_math = "$$" in raw_text
     depth_checks = {
         "has_theme_spine": bool(
             re.search(r"我们在解决什么|全局主线|课题总目标|用什么方法|核心问题|本阶段定位", raw_text)
         ),
         "has_principle_or_formula_breakdown": bool(
-            re.search(r"零基础拆解|算法思想|科学原理|方法全景定位|物理含义|公式分层拆解", raw_text)
+            re.search(r"四问讲透|零基础拆解|算法思想|科学原理|方法全景定位|物理含义|公式分层拆解", raw_text)
+        ),
+        "has_counterfactual_why": bool(
+            re.search(r"为什么|如果不|如果直接|反面|设想|倘若|会怎样|否则", raw_text)
+        ),
+        "has_concrete_numeric_walkthrough": (not has_display_math) or bool(
+            re.search(r"数值速览|手算|代入|假设.*=|举个例子|例如.*=", raw_text)
         ),
         "has_boundary_and_attribution": bool(
             re.search(r"科学因果|因果解释|反推机理|适用边界|代价|负结果|诚实边界|证据边界", raw_text)
