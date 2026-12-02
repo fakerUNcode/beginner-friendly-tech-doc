@@ -1,6 +1,6 @@
 # Optical Acrylic & Studio Lighting Interactive HTML Pattern
 
-Every standalone interactive principle demo in `beginner-friendly-tech-doc` MUST adopt the **Optical Acrylic & Studio Lighting（光学厚磨砂亚克力与定向摄影棚光影）** design system—combining tactile physical depth, refined light/dark dual themes, and bug-free simulation engineering.
+Every standalone interactive principle demo in `tech-orator` MUST adopt the **Optical Acrylic & Studio Lighting（光学厚磨砂亚克力与定向摄影棚光影）** design system—combining tactile physical depth, refined light/dark dual themes, and bug-free simulation engineering.
 
 ---
 
