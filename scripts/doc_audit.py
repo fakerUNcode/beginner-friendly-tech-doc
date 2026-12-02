@@ -1,13 +1,17 @@
 """
-Zero-dependency CLI auditor for beginner-friendly technical documentation and HTML demos.
+Zero-dependency CLI auditor for beginner-friendly technical documentation,
+annotated Python source code, and Optical Acrylic HTML demos.
 Subcommands:
-  - audit-md  : Check inline abbreviation expansions and flag potentially unexplained jargon.
-  - audit-html: Check adaptive light/dark theme support, DOM/handler consistency, and JS syntax.
+  - audit-md  : Check inline abbreviation expansions, unexplained jargon, and v3 theme-first depth.
+  - audit-code: Check Python syntax, module docstring, modular headers, and tri-partite comments.
+  - audit-html: Check adaptive light/dark theme support, Optical Acrylic depth, DOM/handler integrity, and JS syntax.
 """
 
 import argparse
+import ast
 import json
 import os
+import py_compile
 import re
 import shutil
 import subprocess
@@ -77,7 +81,7 @@ def extract_glossary_terms(lines: list[str]) -> list[str]:
 def audit_markdown(
     md_path: Path, extra_terms: list[str], strict_jargon: bool, check_depth: bool = False
 ) -> tuple[dict, int]:
-    """Audit a Markdown file for inline abbreviation expansion, unexplained jargon, and explanation depth."""
+    """Audit a Markdown file for inline abbreviation expansion, unexplained jargon, and v3 theme-first depth."""
     if not md_path.exists():
         raise FileNotFoundError(f"Markdown file not found: {md_path}")
 
@@ -130,13 +134,11 @@ def audit_markdown(
             m = re.search(pat, cleaned)
             if not m:
                 continue
-            # Skip if this match is inside a longer term already matched on this line
             if any(a <= m.start() and m.end() <= b for a, b in matched_spans):
                 continue
             matched_spans.append((m.start(), m.end()))
             after = cleaned[m.end() :]
             if not re.match(r"^(\*\*)?\s*[（(][A-Za-z0-9][^）)]*[，,][^）)]+[）)]", after):
-                # Ignore generic English paper titles / proper phrases like "Real-Time AI System"
                 if t == "AI" and re.search(r"Real-Time AI|NextG", cleaned):
                     continue
                 abbr_issues.append(
@@ -169,17 +171,17 @@ def audit_markdown(
                 )
 
     depth_checks = {
+        "has_theme_spine": bool(
+            re.search(r"我们在解决什么|全局主线|课题总目标|用什么方法|核心问题|本阶段定位", raw_text)
+        ),
         "has_principle_or_formula_breakdown": bool(
-            re.search(r"零基础拆解|科学原理|方法全景定位|物理含义|公式分层拆解", raw_text)
-        ),
-        "has_program_execution_flow": bool(
-            re.search(r"程序执行|调用链|主循环|执行流|端到端.*流|函数契约|单步.*走查", raw_text)
-        ),
-        "has_data_contract_or_trace": bool(
-            re.search(r"数据结构|张量维度|输入参数|单步.*走查|运行走查|状态变量", raw_text)
+            re.search(r"零基础拆解|算法思想|科学原理|方法全景定位|物理含义|公式分层拆解", raw_text)
         ),
         "has_boundary_and_attribution": bool(
-            re.search(r"反推机理|因果解释|适用边界|代价|负结果|诚实边界|证据边界", raw_text)
+            re.search(r"科学因果|因果解释|反推机理|适用边界|代价|负结果|诚实边界|证据边界", raw_text)
+        ),
+        "has_concise_code_index": bool(
+            re.search(r"源码导航|关联源码|代码定位|逐行.*注释|对应源码文件", raw_text)
         ),
     }
 
@@ -197,6 +199,52 @@ def audit_markdown(
         "jargon_warnings": jargon_warnings,
         "depth_check_enabled": check_depth,
         "depth_checks": depth_checks,
+        "passed": passed,
+    }
+    return report, (0 if passed else 1)
+
+
+def audit_code(py_path: Path, min_comment_ratio: float = 0.15) -> tuple[dict, int]:
+    """Audit a Python file for syntax validity, modular headers, and tri-partite comments."""
+    if not py_path.exists():
+        raise FileNotFoundError(f"Python file not found: {py_path}")
+
+    source = py_path.read_text(encoding="utf-8")
+    syntax_ok = True
+    syntax_err = ""
+    try:
+        tree = ast.parse(source, filename=str(py_path))
+        py_compile.compile(str(py_path), doraise=True)
+    except Exception as exc:
+        syntax_ok = False
+        syntax_err = str(exc)
+        tree = None
+
+    has_module_docstring = bool(tree is not None and ast.get_docstring(tree))
+    lines = source.splitlines()
+    non_empty = [ln for ln in lines if ln.strip()]
+    comment_lines = [ln for ln in non_empty if ln.strip().startswith("#")]
+    comment_ratio = len(comment_lines) / max(1, len(non_empty))
+
+    has_modular_headers = bool(re.search(r"#\s*={10,}|#\s*-{10,}|模块[一二三四五六七八九十0-9]", source))
+    has_tripartite_markers = all(tag in source for tag in ("【语法】", "【释义】", "【原理】"))
+
+    checks = {
+        "syntax_ok": syntax_ok,
+        "has_module_docstring": has_module_docstring,
+        "has_modular_headers": has_modular_headers,
+        "has_tripartite_markers": has_tripartite_markers,
+        "meets_comment_ratio": comment_ratio >= min_comment_ratio,
+    }
+    passed = all(checks.values())
+    report = {
+        "file": str(py_path),
+        "syntax_error": syntax_err,
+        "non_empty_lines": len(non_empty),
+        "comment_lines": len(comment_lines),
+        "comment_ratio": round(comment_ratio, 4),
+        "min_comment_ratio": min_comment_ratio,
+        "checks": checks,
         "passed": passed,
     }
     return report, (0 if passed else 1)
@@ -283,7 +331,7 @@ def audit_html(html_path: Path) -> tuple[dict, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Audit beginner-friendly Markdown docs and adaptive HTML demos."
+        description="Audit beginner-friendly Markdown docs, annotated Python code, and adaptive HTML demos."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -294,9 +342,14 @@ def main() -> int:
     p_md.add_argument(
         "--check-depth",
         action="store_true",
-        help="Verify scientific principle closed-loop, program execution flow, data contract/trace, and boundary attribution",
+        help="Verify v3 theme-first spine, principle/formula breakdown, causal attribution/boundaries, and concise code index",
     )
     p_md.add_argument("--output", required=True, help="Output JSON report path")
+
+    p_code = sub.add_parser("audit-code", help="Audit an annotated Python source file")
+    p_code.add_argument("file", help="Path to Python source file")
+    p_code.add_argument("--min-comment-ratio", type=float, default=0.15, help="Minimum comment line ratio")
+    p_code.add_argument("--output", required=True, help="Output JSON report path")
 
     p_html = sub.add_parser("audit-html", help="Audit an interactive HTML demo")
     p_html.add_argument("file", help="Path to HTML file")
@@ -314,6 +367,8 @@ def main() -> int:
             report, code = audit_markdown(
                 Path(args.file), extra, args.strict_jargon, check_depth=args.check_depth
             )
+        elif args.command == "audit-code":
+            report, code = audit_code(Path(args.file), min_comment_ratio=args.min_comment_ratio)
         else:
             report, code = audit_html(Path(args.file))
 
