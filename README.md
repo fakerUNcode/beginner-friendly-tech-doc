@@ -24,6 +24,9 @@
 ```text
 tech-orator/
 ├── SKILL.md                                    # Agent Skill 主指令文件（v4 全面规范）
+├── plugin.json                                 # Antigravity 全局 Plugin 清单（供全项目自动加载常驻规则）
+├── rules/
+│   └── AGENTS.md                               # 全局常驻触发规则（随仓库同步更新）
 ├── README.md                                   # 仓库说明
 ├── .gitignore
 ├── scripts/
@@ -40,11 +43,17 @@ tech-orator/
 ## 快速安装与使用
 
 ```bash
-# 全局安装
+# 1. 全局安装 Skill
 git clone https://github.com/fakerUNcode/tech-orator.git ~/.gemini/config/skills/tech-orator
 
-# 同步更新
-git -C ~/.gemini/config/skills/tech-orator pull
+# 2. 挂载为全局 Plugin（让所有项目自动加载 rules/AGENTS.md，且与 Skill 共享同一仓库同步更新）
+# Windows (cmd / PowerShell):
+cmd /c mklink /J "%USERPROFILE%\.gemini\config\plugins\tech-orator" "%USERPROFILE%\.gemini\config\skills\tech-orator"
+# macOS / Linux:
+ln -s ~/.gemini/config/skills/tech-orator ~/.gemini/config/plugins/tech-orator
+
+# 3. 同步更新（一次 pull 同时更新 SKILL.md、references 与全局常驻 rules/AGENTS.md）
+git -C ~/.gemini/config/skills/tech-orator pull --ff-only
 
 # 1. 审计演说型 Markdown 文档（术语展开 + 高危词 + v3 主线与深度检查）
 python scripts/doc_audit.py audit-md path/to/doc.md --strict-jargon --check-depth --output audit_md.json
