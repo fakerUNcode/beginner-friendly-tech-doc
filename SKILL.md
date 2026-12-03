@@ -4,11 +4,13 @@ description: >-
   Comprehensive engineering and documentation skill: write and audit
   beginner-friendly technical documentation, research tutorials, experiment
   stage reports, mechanism-first PPT decks, modular+line-by-line annotated code,
-  and Optical Acrylic interactive HTML demos; enforce theme-first exposition
-  (what problem we solve & how), separation of abstract algorithm docs from
-  in-source code explanations, universally portable Markdown (no blockquote-nested
-  tables or Typora-specific syntax), zero-regression coding, global Git governance
-  (pre-commit -> PR Squash & Merge), and China mirror-first downloading.
+  and tactile interactive HTML demos (Gaussian blur + matte texture hybrid,
+  no Liquid Glass, Tone-on-tone & muted Morandi palettes); enforce theme-first
+  exposition (what problem we solve & how), separation of abstract algorithm
+  docs from in-source code explanations, universally portable Markdown (no
+  blockquote-nested tables or Typora-specific syntax), zero-regression coding,
+  global Git governance (pre-commit -> PR Squash & Merge), and China
+  mirror-first downloading.
 ---
 
 # Tech Orator
@@ -31,7 +33,13 @@ Core philosophy (v4):
    - **Q2 — 为什么这么设计 & 反面推演（Why & Counterfactual）**: Explain why this exact structure/sign/bound is used AND show concretely what breaks if you remove it or push parameters to extremes (e.g., $k_\sigma = 0$ vs $k_\sigma = 2.0$, or `-` vs `+`).
    - **Q3 — 解决什么具体问题（What Problem It Solves）**: Tie it directly to the physical or statistical failure mode it prevents.
    - **Q4 — 对比数值手算 + 生动类比（Contrasting Numerical Walkthrough & Vivid Analogy）**: Plug in at least **2 contrasting scenarios** (e.g., calm vs stormy channel) with complete step-by-step arithmetic and an everyday analogy so a beginner can verify the behavior by hand.
-6. **Optical Acrylic & Studio Lighting Interactive Demos（光学厚磨砂亚克力交互演示）**: Build standalone HTML demos using [references/adaptive_html_pattern.md](references/adaptive_html_pattern.md)—layered Depth Plane, 135° studio lighting, positive/negative depth differentiation, light/dark dual themes, and zero-bug state-machine engineering.
+6. **Gaussian Blur + Tactile Texture Hybrid & Restrained Palettes（高斯模糊与质感视效混用 + 禁用液态玻璃 + 稳健高级配色准则）**: Build standalone HTML demos using [references/adaptive_html_pattern.md](references/adaptive_html_pattern.md)—**strictly ban Liquid Glass（严禁再使用液态玻璃）**; allow mixing **Gaussian blur（高斯模糊，`backdrop-filter: blur(...)`）** with **matte/tactile textured surfaces（实色/磨砂质感视效）**, layered Depth Plane, positive/negative recessed depth, light/dark dual themes, and zero-bug state-machine engineering. **Mandatory Palette Discipline（配色不翻车底线）** — choose from one of two proven restrained systems:
+   - **同色系渐变（Tone-on-tone）**：只用一个色相，靠明度拉三档，最不容易翻车：
+     - 深蓝 `#1F3A5F` → 雾蓝 `#6E8CA8` → 月白 `#DCE6EE`
+     - 墨绿 `#2E463B` → 鼠尾草 `#9CAF88` → 奶绿 `#E6EBE0`
+   - **低饱和掺灰配色（Muted / Morandi，“温柔高级”）**：所有颜色里掺一点灰，彼此不抢戏，最稳的高级质感：
+     - 雾霾蓝 `#A8B0B8` + 藕粉 `#C9B3B3` + 豆沙绿 `#A9B5A2`
+     - 灰紫 `#B0A8B5` + 燕麦 `#CFC4B4` + 灰褐 `#B7B0A6`
 7. **Automated & Runtime Pre-Delivery Gate（自动化与真机运行时质检门禁）**: Run `scripts/doc_audit.py` on Markdown (`--strict-jargon --check-depth`), HTML demos (`audit-html`), and annotated source code (`audit-code`), AND verify live interactive HTML in `chrome-devtools` MCP when available.
 8. **Mechanism-First PPT Philosophy（算法机制导向 PPT 编写哲学）**: Follow [references/mechanism_first_ppt_philosophy.md](references/mechanism_first_ppt_philosophy.md)—showcase only core problem, core mechanism, and primary evidence with zero system bloat.
 9. **Zero-Regression Coding, Git Governance & China Mirror-First Rule（零回归编程、Git 治理与境内镜像优先）**: Follow [references/engineering_and_git_guardrails.md](references/engineering_and_git_guardrails.md)—regression-first verification, anonymous `*@users.noreply.github.com` commits, secret blocking, protected `main` via `pre-commit -> GitHub PR (Squash & Merge)`, and China mainland mirror-first package downloads (ask before non-mirror fallback).
@@ -84,8 +92,8 @@ Core philosophy (v4):
 ### 5. Put Code Explanations Where They Belong: Modular + Line-by-Line Source Comments
 - Follow [references/code_annotation_standard.md](references/code_annotation_standard.md) inside the actual `.py` / source files: file-level problem & algorithm overview + modular section headers + line-by-line `【语法】/【释义】/【原理】` comments, verified with `py_compile` + AST equivalence (zero logic change).
 
-### 6. Build Optical Acrylic Interactive Demos & Run Pre-Delivery Gates
-- Follow [references/adaptive_html_pattern.md](references/adaptive_html_pattern.md) for any HTML demo.
+### 6. Build Gaussian Blur + Tactile Texture Interactive Demos & Run Pre-Delivery Gates
+- Follow [references/adaptive_html_pattern.md](references/adaptive_html_pattern.md) for any HTML demo (no Liquid Glass; use Tone-on-tone or Muted Morandi palettes).
 - Run `doc_audit.py` (`audit-md --strict-jargon --check-depth`, `audit-code`, `audit-html`) and fix all issues until `passed: true`.
 
 ## CLI Reference
@@ -103,7 +111,7 @@ Audits a Python source file for syntax validity (`py_compile`), module-level arc
 - `--output <path>` (**required**): Output JSON report path.
 
 ### `audit-html`
-Audits a standalone HTML demo for Optical Acrylic & dual-theme tokens, offline quality, SVG `viewBox`, DOM/handler integrity, and `node --check` JS syntax.
+Audits a standalone HTML demo for Gaussian blur + recessed tactile depth & dual-theme tokens, offline quality, SVG `viewBox`, DOM/handler integrity, and `node --check` JS syntax.
 - `--output <path>` (**required**): Output JSON report path.
 
 ## Troubleshooting
