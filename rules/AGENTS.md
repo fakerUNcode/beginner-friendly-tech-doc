@@ -12,12 +12,11 @@ Before executing any of the following tasks, ALWAYS read `tech-orator`'s `SKILL.
    - Maintain **100% universally portable Markdown**: never nest GFM tables (`> | ... |`) or display math (`> $$`) inside blockquotes, and avoid editor-proprietary syntax (`[TOC]`, `==highlight==`, `^sup^`, `~sub~`).
 2. **Source code annotation & zero-regression coding**:
    - Put code explanations inside source files (module headers + line-by-line `【语法】/【释义】/【原理】` comments) and verify zero behavioral regression.
-3. **Interactive HTML principle demos**:
+3. **Interactive HTML demos, PPT decks & visual design systems (`DESIGN.md`)**:
+   - Before authoring visual deliverables, **ask the user which design system and color palette from `VoltAgent/awesome-design-md`** (or hybrid aesthetic) they want to use; do not hardcode a fixed palette.
+   - Codify the user-chosen aesthetic in a project-root `DESIGN.md` per `references/design_md_standard.md` (YAML tokens + 9 canonical sections).
    - **Strictly ban Liquid Glass（严禁再使用液态玻璃）**.
-   - Allow mixing **Gaussian blur (`backdrop-filter: blur(...)`)** with **matte/tactile textured surfaces（实色/磨砂质感视效）**, plus light/dark dual themes and offline self-contained quality.
-   - Use one of the two approved restrained color systems from `references/adaptive_html_pattern.md`:
-     - **Tone-on-tone 3-step gradient（同色系渐变）**: Deep Blue `#1F3A5F -> #6E8CA8 -> #DCE6EE`, or Ink Green `#2E463B -> #9CAF88 -> #E6EBE0`.
-     - **Muted grey-infused Morandi（低饱和掺灰配色）**: Haze Blue `#A8B0B8 + Lotus Pink #C9B3B3 + Bean Green #A9B5A2`, or Dusty Purple `#B0A8B5 + Oat #CFC4B4 + Taupe #B7B0A6`.
+   - Retain **Gaussian blur (`backdrop-filter: blur(...)`)** on floating controls/docks paired with crisp matte/hairline surfaces, light/dark dual themes, and offline self-contained quality.
 4. **Git governance & package/model downloads**:
    - Use anonymous `*@users.noreply.github.com` commit email, never commit secrets, never push directly to `main` (use `pre-commit -> GitHub PR Squash & Merge`).
    - Prefer China mainland mirrors first (`pip`/`uv`/`npm`/HuggingFace/PyTorch); ask the user before falling back to non-mirror overseas sources.
