@@ -13,7 +13,7 @@
 3. **代码解释转嫁到源码（模块化 + 逐行“语法 / 释义 / 原理”三合一注释）**：遵循 `references/code_annotation_standard.md`，把对代码本身的讲解完整下沉到源码中——每个文件具备全景导读与模块横幅，关键语句配备**【语法】+【释义】+【原理】**三合一注释，并以抽象语法树（AST）等价校验确保注释过程零逻辑改动、零回归。
 4. **拒绝机械注释，彻底落实零前置假设**：文首附集中术语对照表，正文中**每一段话、独立列表条目与表格行**首次出现专业缩写时均按 `缩写（英文全称，中文译名）` 展开；**严禁只给机械括号翻译或一句口号了事**，凡出现公式、复合表达式、统计检验或非日常中文概念，必须结合功能解释与生活类比让零基础读者一听就懂。
 5. **公式“四问讲透法” + 易混边界显式纠偏**：每条核心公式与方法机制必须讲清**① 它是什么与零幽灵符号（全量交代所有中间量与单位）→ ② 为什么这么设计 & 反面推演（不这么做或参数走极端会怎样崩）→ ③ 解决什么具体痛点 → ④ 对比数值手算 + 一句生动类比**；用不等式链与多维对照表主动区分易混尺度。
-6. **高斯模糊 + 质感视效混用与稳健高级配色交互演示（严禁再使用液态玻璃）**：允许混用高斯模糊（`backdrop-filter: blur(...)`）与实色/微噪点磨砂质感视效，明确停用液态玻璃（Liquid Glass）；配色强制采用**同色系三档渐变（Tone-on-tone）**（如深蓝 `#1F3A5F` → 雾蓝 `#6E8CA8` → 月白 `#DCE6EE`、墨绿 `#2E463B` → 鼠尾草 `#9CAF88` → 奶绿 `#E6EBE0`）或**全色掺灰低饱和莫兰迪配色**（如雾霾蓝 `#A8B0B8` + 藕粉 `#C9B3B3` + 豆沙绿 `#A9B5A2`、灰紫 `#B0A8B5` + 燕麦 `#CFC4B4` + 灰褐 `#B7B0A6`），配合正负深度分化、浅/深双主题与零外链防 Bug 状态机。
+6. **基于 `VoltAgent/awesome-design-md` 的 `DESIGN.md` 设计驱动 + 高斯模糊悬浮栏（严禁液态玻璃）**：不再预设硬编码配色方案；每当新建 PPT、学术图表或交互式 HTML 演示时，**先主动询问用户选用 `awesome-design-md` 中的哪套设计语言与配色**（如 Gemini、Anthropic、Linear、Vercel、Stripe、Notion 等），落地项目根目录 `DESIGN.md`，保留高斯模糊悬浮栏（`backdrop-filter: blur(...)`）与实色/微噪点哑光质感，明确停用液态玻璃（Liquid Glass），配合正负深度分化与浅/深双主题。
 7. **自动化 + 真机运行时质检门禁**：零依赖 `scripts/doc_audit.py` 一体化支持 `audit-md`（术语 + 高危词 + v3 主线/演说深度检查）、`audit-code`（源码语法 + 模块化与三合一注释密度检查）与 `audit-html`（光学亚克力与 JS 语法检查）。
 8. **算法机制导向 PPT 编写哲学**：遵循 `references/mechanism_first_ppt_philosophy.md`——只展示核心问题与核心方法，讲明白机制与算法，严禁堆砌系统工程细节。
 9. **全局零回归编程、Git 治理与中国境内镜像优先下载准则**：遵循 `references/engineering_and_git_guardrails.md`——零回归验证、匿名邮箱与敏感文件拦截、`pre-commit -> GitHub PR Squash & Merge` 保护 `main` 分支、中国境内高速镜像优先（非镜像海外源前先向用户确认）。
@@ -35,7 +35,8 @@ tech-orator/
 └── references/
     ├── writing_templates.md                    # v3 六大演说型文档模板
     ├── code_annotation_standard.md             # 源码“模块化 + 逐行语法/释义/原理”注释规范
-    ├── adaptive_html_pattern.md                # 高斯模糊+质感视效混用（禁用液态玻璃）与同色系/掺灰双主题 HTML 交互演示规范
+    ├── adaptive_html_pattern.md                # 基于 DESIGN.md 的高斯模糊悬浮栏 + 质感视效双主题 HTML 交互演示规范（禁用液态玻璃）
+    ├── design_md_standard.md                   # 融合 VoltAgent/awesome-design-md 的项目级 DESIGN.md 九段式设计系统规范
     ├── mechanism_first_ppt_philosophy.md       # 算法机制导向科研/技术 PPT 编写哲学
     └── engineering_and_git_guardrails.md       # 零回归编程 + 全局 Git 治理 + 中国境内镜像优先准则
 ```
